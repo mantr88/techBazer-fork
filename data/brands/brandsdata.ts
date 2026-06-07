@@ -1,1 +1,1 @@
-export const brandsData = ['Nike', 'Adidas', 'Gucci', 'Prada', 'Zara'];
+export const brandsData = ['Apple','Sony','Samsung','Peco','Realme'];

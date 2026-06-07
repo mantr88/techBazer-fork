@@ -13,15 +13,15 @@ const AddToCartBtn = ({product}:{product:CartItem}) => {
 
 
   const handleAddToCart = () => {
-    addToCart({productId:product.productId,quantity:1})
-    showToast('Item Added To The Cart', product?.images ? product?.images[0]:'' as string ,product?.productName ||'')
+    addToCart(product)
+    showToast('Item Added To The Cart', product.images[0] as string,product.name)
 
   }
 
   return (
     <Button onClick={handleAddToCart} className="w-full p-8 rounded-full text-xl hover:ring-2 ring-slate-500 flex items-center gap-4">
       {" "}
-     <ShoppingBag /> Thêm vào giỏ
+     <ShoppingBag /> Add To Cart
     </Button>
   );
 };

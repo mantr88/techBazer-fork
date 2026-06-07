@@ -8,7 +8,6 @@ import { Product, SearchParams } from "@/types";
 import SingleProductCartView from "../product/SingleProductCartView";
 import { Loader2 } from "lucide-react";
 import Loader from "../others/Loader";
-import { useApiClient } from "@/utils/apiClient";
 
 interface ShopPageContainerProps {
   searchParams: SearchParams;
@@ -19,7 +18,6 @@ const ShopPageContainer = ({
   searchParams,
   gridColumn,
 }: ShopPageContainerProps) => {
-  const { get, post } = useApiClient();
   const [loading, setLoading] = useState(true);
   const [listView, setListView] = useState(false);
   const [filteredData, setFilteredData] = useState<Product[]>([]);
@@ -27,85 +25,63 @@ const ShopPageContainer = ({
   const [currentPage, setCurrentPage] = useState(
     Number(searchParams.page) || 1
   );
- 
-  const [products, setProducts] = useState<Product[]>([]);
   const itemsPerPage = 6;
 
   // Function to filter data based on search params
+  const filterData = () => {
+    let filteredProducts = productsData;
 
+    // Filter by category
+    if (searchParams.category) {
+      filteredProducts = filteredProducts.filter(
+        (product) => product.category === searchParams.category
+      );
+    }
 
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const data = await get<any>("/products");
-        setProducts(data.metadata.result);
-      } catch (error) {
-        console.error("Error fetching data:", error);
-      } finally {
-      }
-    };
-    fetchProducts();
-    
-  }, []);
+    // Filter by brand
+    if (searchParams.brand) {
+      filteredProducts = filteredProducts.filter(
+        (product) => product?.brand === searchParams.brand
+      );
+    }
 
-  // const filterData = () => {
+    // Filter by color
+    if (searchParams.color) {
+      filteredProducts = filteredProducts.filter((product) =>
+        product?.color.includes(searchParams.color)
+      );
+    }
 
-   
-  //   let filteredProducts = productsData;
+    // Filter by min and max price
+    if (searchParams.min && searchParams.max) {
+      const minPrice = parseFloat(searchParams.min);
+      const maxPrice = parseFloat(searchParams.max);
+      filteredProducts = filteredProducts.filter(
+        (product) => product.price >= minPrice && product.price <= maxPrice
+      );
+    }
 
-  //   // Filter by category
-  //   if (searchParams.category) {
-  //     filteredProducts = filteredProducts.filter(
-  //       (product) => product.category === searchParams.category
-  //     );
-  //   }
+    // Apply other filters...
 
-  //   // Filter by brand
-  //   if (searchParams.brand) {
-  //     filteredProducts = filteredProducts.filter(
-  //       (product) => product?.brand === searchParams.brand
-  //     );
-  //   }
-
-  //   // Filter by color
-  //   if (searchParams.color) {
-  //     filteredProducts = filteredProducts.filter((product) =>
-  //       product?.color.includes(searchParams.color)
-  //     );
-  //   }
-
-  //   // Filter by min and max price
-  //   if (searchParams.min && searchParams.max) {
-  //     const minPrice = parseFloat(searchParams.min);
-  //     const maxPrice = parseFloat(searchParams.max);
-  //     filteredProducts = filteredProducts.filter(
-  //       (product) => product.price >= minPrice && product.price <= maxPrice
-  //     );
-  //   }
-
-  //   // Apply other filters...
-
-  //   return filteredProducts;
-  // };
+    return filteredProducts;
+  };
 
   // Update filtered data whenever search params change
-  // useEffect(() => {
-  //   setLoading(true);
-  //   // const filteredProducts = filterData();
-  //   const filteredProducts = [];
-  //   setFilteredData(filteredProducts!);
-  //   setCurrentPage(1); // Reset pagination to first page when filters change
-  //   setLoading(false);
-  //   // eslint-disable-next-line react-hooks/exhaustive-deps
-  // }, [searchParams]);
+  useEffect(() => {
+    setLoading(true);
+    const filteredProducts = filterData();
+    setFilteredData(filteredProducts!);
+    setCurrentPage(1); // Reset pagination to first page when filters change
+    setLoading(false);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   // change currentPage when searchparams page change
-  // useEffect(() => {
-  //   setCurrentPage(Number(searchParams.page) || 1);
-  // }, [searchParams.page]);
+  useEffect(() => {
+    setCurrentPage(Number(searchParams.page) || 1);
+  }, [searchParams.page]);
 
   // Update paginated data whenever filtered data or pagination settings change
-  
   useEffect(() => {
     setLoading(true);
     const startIndex = (currentPage - 1) * itemsPerPage;
@@ -124,7 +100,7 @@ const ShopPageContainer = ({
     );
   }
 
-  if (products?.length === 0) {
+  if (paginatedData.length === 0) {
     return (
       <div className="h-screen w-full flex items-center justify-center flex-col gap-4 text-xl mx-auto font-semibold space-y-4">
         <ProductViewChange
@@ -142,7 +118,6 @@ const ShopPageContainer = ({
   return (
     <div className="md:ml-4 p-2 md:p-0">
       {/* product status and filter options */}
-      
       <ProductViewChange
         listView={listView}
         setListView={setListView}
@@ -155,7 +130,7 @@ const ShopPageContainer = ({
       {listView === true && (
         <div className="max-w-screen-xl mx-auto overflow-hidden py-4 md:py-8 gap-4 lg:gap-6">
           {paginatedData.map((product) => (
-            <SingleProductListView key={product._id} product={product} />
+            <SingleProductListView key={product.id} product={product} />
           ))}
         </div>
       )}
@@ -166,8 +141,8 @@ const ShopPageContainer = ({
             gridColumn || 3
           } overflow-hidden  gap-4 lg:gap-6`}
         >
-          {products.map((product) => (
-            <SingleProductCartView key={product._id} product={product} />
+          {paginatedData.map((product) => (
+            <SingleProductCartView key={product.id} product={product} />
           ))}
         </div>
       )}

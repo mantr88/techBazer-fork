@@ -8,20 +8,16 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { FaGoogle } from "react-icons/fa6";
-import { useApiClient } from "@/utils/apiClient";
 
 // Define Zod schema for form validation
 const signInSchema = z.object({
-  username: z.string().email("Invalid email"),
-  password: z.string().min(1, "Password must be at least 6 characters")
+  email: z.string().email("Invalid email"),
+  password: z.string().min(6, "Password must be at least 6 characters")
 });
 
 type SignInFormData = z.infer<typeof signInSchema>;
 
-
 const SignInForm = () => {
-
-  const { post } = useApiClient();
   const {
     register,
     handleSubmit,
@@ -30,13 +26,8 @@ const SignInForm = () => {
     resolver: zodResolver(signInSchema),
   });
 
-  const onSubmit = async (data: SignInFormData) => {
-    
-    const user = await post<any>('/login',data);
-    if(user.metadata){
-      localStorage.setItem('token',user.metadata.accessToken);
-      
-    }
+  const onSubmit = (data: SignInFormData) => {
+    console.log(data); // Handle form submission
   };
 
   return (
@@ -54,23 +45,23 @@ const SignInForm = () => {
         <form className="space-y-4" onSubmit={handleSubmit(onSubmit)}>
           <div>
             <Label
-              htmlFor="username"
+              htmlFor="email"
               className="block text-sm font-medium text-gray-700 dark:text-gray-300"
             >
               Email Address
             </Label>
             <Input
-              type="username"
-              id="username"
+              type="email"
+              id="email"
               placeholder="you@example.com"
               className={`w-full border ${
-                errors.username ? "border-red-500" : "border-gray-300"
+                errors.email ? "border-red-500" : "border-gray-300"
               } dark:border-gray-700 rounded-lg px-4 py-2 focus:outline-none`}
-              {...register("username")}
+              {...register("email")}
             />
-            {errors.username && (
+            {errors.email && (
               <p className="text-red-500 text-sm mt-1">
-                {errors.username.message}
+                {errors.email.message}
               </p>
             )}
           </div>

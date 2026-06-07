@@ -20,19 +20,14 @@ const HeaderOne = () => {
 
   const links = [
     {
-      label: "Trang chủ",
+      label: "Home",
       link: "/",
       isActive: pathname === "/",
     },
     {
-      label: "Cửa hàng",
+      label: "Shop",
       link: "/shop",
       isActive: pathname.startsWith("/shop"),
-    },
-    {
-      label: "Bài viết",
-      link: "/blogpagetwo",
-      isActive: pathname.startsWith("/blogpagetwo"),
     }
   ];
 
@@ -55,7 +50,7 @@ const HeaderOne = () => {
               {link.label}
             </Link>
           ))}
-          {/* <DropdownMenuComponent /> */}
+          <DropdownMenuComponent />
         </ul>
         <div className="flex items-center gap-6 ">
           {/* mobile search option */}

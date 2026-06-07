@@ -22,7 +22,7 @@ const TestimonialsSection = ({ textCenter }: { textCenter: boolean }) => {
               : "text-start border-l-4 border-l-rose-500"
           )}
         >
-          Khách hàng của chúng tôi nói gì
+          What Our Customers Say
         </h2>
         <Carousel
           plugins={[

@@ -19,7 +19,7 @@ const PopularPosts = () => {
                   src={post.image}
                   alt={post.title}
                   fill
-                  objectFit="cover"
+                  style={{ objectFit: "cover" }}
                 />
               </div>
               <div className="flex-1">

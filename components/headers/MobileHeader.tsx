@@ -3,7 +3,7 @@ import React from "react";
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
+
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -44,7 +44,7 @@ const MobileHeader = () => {
     },
     {
       link: "/my-orders",
-      label: "Đơn hàng của tôi",
+      label: "My Orders",
       icon: <ListOrdered />,
       isActive: pathname.includes("/my-orders"),
     },
@@ -85,7 +85,7 @@ const MobileHeader = () => {
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetDescription>
+            <div>
               <ul className="space-y-1 text-start text-lg p-2">
                 {/* navigation links here */}
                 {navlinks.map((link) => (
@@ -128,7 +128,7 @@ const MobileHeader = () => {
                   Logout
                 </button>
               </ul>
-            </SheetDescription>
+            </div>
           </SheetHeader>
         </SheetContent>
       </Sheet>

@@ -30,7 +30,7 @@ const AccountPopover = () => {
     },
     {
       link: "/my-orders",
-      label: "Đơn hàng của tôi",
+      label: "My Orders",
       icon: <ListOrdered />,
       isActive: pathname.includes("/my-orders"),
     },

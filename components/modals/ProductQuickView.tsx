@@ -114,13 +114,13 @@ const ProductQuickViewModal = () => {
                     className="flex flex-col md:flex-row items-center gap-2"
                     onClick={closeModal}
                   >
-                    {/* Thêm vào giỏ Button */}
+                    {/* Add To Cart Button */}
                     <AddToCartBtn
-                      product={product}
+                      product={{ ...product, quantity, selectedColor }}
                     />
                     {/* Buy Now Button */}
                     <BuyNowBtn
-                      product={product}
+                      product={{ ...product, quantity, selectedColor }}
                     />
                   </div>
                   <ProductTab

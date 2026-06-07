@@ -2,7 +2,8 @@ import ShopPageTwo from '@/components/pages/shop-pages/ShopPageTwo'
 import { SearchParams } from '@/types'
 import React from 'react'
 
-const ShoppageTwoWrapper = ({searchParams}:{searchParams:SearchParams}) => {
+const ShoppageTwoWrapper = async (props:{searchParams:Promise<SearchParams>}) => {
+  const searchParams = await props.searchParams;
   return (
     <div>
         <ShopPageTwo searchParams={searchParams}/>

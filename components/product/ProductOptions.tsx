@@ -17,7 +17,7 @@ import Loader from "../others/Loader";
 const ProductOptions = ({ product }: { product: Product }) => {
   const [isMounted, setIsMounted] = useState(false);
   const { openModal } = useProductQuickViewStore();
-  const { images, productName } = product;
+  const { images, name } = product;
 
   const { addToCart } = useCartStore();
   const { addToWishlist, isInWishlist } = useWishlistStore();
@@ -31,16 +31,16 @@ const ProductOptions = ({ product }: { product: Product }) => {
   }
 
   const handleAddToCart = () => {
-    addToCart({ productId:product._id, quantity: 1 });
-    showToast("Sản phẩm đã được thêm vào giỏ hàng", images[0], productName);
+    addToCart({ ...product, quantity: 1, selectedColor: "" });
+    showToast("Item Added To Cart", images[0], name);
   };
 
   const handleAddToWishList = () => {
-    if (isInWishlist(1)) {
-      showToast("Item Added To Wishlist", images[0], productName);
+    if (isInWishlist(product.id)) {
+      showToast("Item Added To Wishlist", images[0], name);
     } else {
       addToWishlist(product);
-      showToast("Item Already Exist In Wishlist", images[0], productName);
+      showToast("Item Already Exist In Wishlist", images[0], name);
     }
   };
 
@@ -90,7 +90,7 @@ const ProductOptions = ({ product }: { product: Product }) => {
             </div>
           </TooltipTrigger>
           <TooltipContent>
-            <p>Thêm vào giỏ</p>
+            <p>Add To Cart</p>
           </TooltipContent>
         </Tooltip>
       </TooltipProvider>

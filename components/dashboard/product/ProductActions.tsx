@@ -7,18 +7,8 @@ import {
 
 import { MoreHorizontal } from "lucide-react";
 import Link from "next/link";
-import { useApiClient } from "@/utils/apiClient";
 
-interface ProductProps {
-  id: string;
-}
-const ProductActions = ({ id }: ProductProps) => {
-
-  const { del } = useApiClient();
-
-  const deleteProduct = async (id:string)=>{
-      const res = await del(`/products/${id}`);
-  }
+const ProductActions = () => {
   return (
     <div>
       <Popover>
@@ -29,19 +19,19 @@ const ProductActions = ({ id }: ProductProps) => {
         </PopoverTrigger>
         <PopoverContent className="text-start">
         <Link
-            href={`/dashboard/products/${id}`}
+            href={`/dashboard/products/id`}
             className="py-2 px-4 rounded-md w-full  block hover:bg-slate-200 dark:hover:bg-slate-900"
           >
-            Xem chi tiết
+            View Product
           </Link>
           <Link
-            href={`/dashboard/products/update-product/${id}`}
+            href={`/dashboard/products/id`}
             className="py-2 px-4 rounded-md w-full  block hover:bg-slate-200 dark:hover:bg-slate-900"
           >
-           Cập nhật sản phẩm
+            Update Product
           </Link>
-          <button className="w-full text-start hover:bg-slate-200 dark:hover:bg-slate-900 py-2 px-4 rounded-md" onClick={() => deleteProduct(id)}>
-            Xóa sản phẩm
+          <button className="w-full text-start hover:bg-slate-200 dark:hover:bg-slate-900 py-2 px-4 rounded-md">
+            Delete Product
           </button>
         </PopoverContent>
       </Popover>

@@ -3,7 +3,7 @@ import React from "react";
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
+
   SheetHeader,
   SheetTitle,
   SheetTrigger,
@@ -29,25 +29,25 @@ const DashboardMobileHeader = () => {
   const dashboardLinks = [
     {
       link: "/dashboard",
-      label: "Trang chủ",
+      label: "Home",
       icon: <Home size={20} />,
       isActive: pathname === '/dashboard',
     },
     {
       link: "/dashboard/orders",
-      label: "Đơn hàng",
+      label: "Orders",
       icon: <ClipboardList size={20} />,
       isActive: pathname.includes("dashboard/orders"),
     },
     {
       link: "/dashboard/products",
-      label: "Sản phẩm",
+      label: "Products",
       icon: <Box size={20} />,
       isActive: pathname.includes("dashboard/products"),
     },
     {
       link: "/dashboard/categories",
-      label: "Thể loại",
+      label: "Categories",
       icon: <Layers size={20} />,
       isActive: pathname.includes("dashboard/categories"),
     },
@@ -59,13 +59,13 @@ const DashboardMobileHeader = () => {
     },
     {
       link: "/dashboard/blogs",
-      label: "Bài viết",
+      label: "Blogs",
       icon: <Book size={20} />,
       isActive: pathname.includes("dashboard/blogs"),
     },
     {
       link: "/dashboard/customers",
-      label: "Khách hàng",
+      label: "Customers",
       icon: <Users size={20} />,
       isActive: pathname.includes("dashboard/customers"),
     },
@@ -79,8 +79,8 @@ const DashboardMobileHeader = () => {
         </SheetTrigger>
         <SheetContent>
           <SheetHeader>
-            <SheetTitle>Tổng quan</SheetTitle>
-            <SheetDescription>
+            <SheetTitle>Mobile Menu</SheetTitle>
+            <div>
               <ul className="flex flex-col gap-2 items-start justify-center">
                 {dashboardLinks.map((link) => (
                   <li key={link.label} className="w-full">
@@ -97,7 +97,7 @@ const DashboardMobileHeader = () => {
                   </li>
                 ))}
               </ul>
-            </SheetDescription>
+            </div>
           </SheetHeader>
         </SheetContent>
       </Sheet>
